@@ -1,0 +1,37 @@
+# Local datasets: keep only directory markers
+data/**
+!data/raw/
+!data/processed/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.zip
+*.gz
+
+# Credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+*.pem
+*.key
+
+# Python and notebooks
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Generated models and local configuration
+models/
+*.pkl
+*.pickle
+*.joblib
+.DS_Store
+.vscode/
+.idea/
