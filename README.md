@@ -1,47 +1,47 @@
 # CreditCard Fraud Detection
 
-Team project comparing supervised machine learning and anomaly detection for credit card transaction fraud, with an emphasis on catching fraud while limiting false alarms.
+Our project compares machine learning methods for detecting credit card fraud using the IEEE-CIS dataset.
 
-## Dataset
+## Files
 
-[IEEE-CIS Fraud Detection on Kaggle](https://www.kaggle.com/competitions/ieee-fraud-detection/data), provided by Vesta and IEEE-CIS.
+- `notebooks/` — our Jupyter notebooks for exploring the data and building models.
+- `data/` — put the downloaded dataset here. This folder's data files stay on your computer.
+- `requirements.txt` — Python libraries we need.
 
-Each teammate downloads the data through their own Kaggle account and follows the competition rules. Do not commit or redistribute the dataset here.
+## Getting started
 
-Start with `train_transaction.csv` in `data/raw/`. Optionally add `train_identity.csv`, joining by `TransactionID` with a left join so transactions without identity information are retained. The competition test files lack public fraud labels; create our own evaluation splits from the labeled training data.
-
-## Setup
-
-Use Python 3.11 or newer. Clone this repository with GitHub Desktop, then open a terminal in the repository:
+1. Clone this repository using GitHub Desktop.
+2. Download `train_transaction.csv` from [Kaggle](https://www.kaggle.com/competitions/ieee-fraud-detection/data) and put it in `data/`. Each teammate downloads their own copy and follows Kaggle's competition rules.
+3. Open a terminal in the project folder and run:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
-jupyter lab
+python -m jupyterlab
 ```
 
-On Windows, create the environment with `py -m venv .venv` and activate it in PowerShell with `.venv\Scripts\Activate.ps1`.
+On Mac, use `python3` if `python` does not work.
 
-## Project folders
+Create your notebooks inside `notebooks/`. From a notebook, load the data with:
 
-- `data/raw/`: local Kaggle files (ignored by Git).
-- `data/processed/`: local prepared data (ignored by Git).
-- `notebooks/`: exploration and experiment notebooks.
-- `src/`: reusable preprocessing, training, and evaluation code.
-- `reports/`: non-sensitive charts and written results.
+```python
+import pandas as pd
 
-## Planned experiments
+df = pd.read_csv("../data/train_transaction.csv")
+```
 
-1. Inspect missing values, feature types, and fraud prevalence.
-2. Split labeled transactions chronologically using `TransactionDT`, reserving validation and test periods.
-3. Fit preprocessing only on training data. Keep `isFraud` out of predictors and `TransactionID` out of model inputs.
-4. Compare Logistic Regression and Random Forest with Isolation Forest. Document whether anomaly training uses mixed or legitimate-only transactions.
-5. Choose model settings and decision thresholds using validation data only.
-6. Evaluate once on held-out test data: precision, recall, F1, average precision (PR summary), false-positive rate, and confusion matrix. Preserve the natural fraud prevalence in evaluation data.
+## Our plan
 
-If resampling is used, apply it only inside training splits. Record random seeds, split boundaries, package versions, and feature choices. No models have been trained yet.
+1. Explore the data and check missing values.
+2. Split the labeled data into training, validation, and test sets by transaction time.
+3. Compare Logistic Regression, Random Forest, and Isolation Forest.
+4. Compare precision, recall, F1, and false alarms.
 
-## Team collaboration
+Fit data preparation steps on training data only. Use validation data to choose settings and save the test set for the final evaluation. The Kaggle test files do not include fraud labels, so we will make our own test split from the training file.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Work on separate branches, open pull requests, and ask a teammate to review before merging into `main`. Use GitHub Issues to assign tasks.
+## Working together
+
+- Pull the latest changes before you start.
+- Use a separate branch for your work, then open a pull request so a teammate can check it before merging.
+- Give notebooks simple names, like `01_explore_data.ipynb` and `02_models.ipynb`.
+- Avoid editing the same notebook at the same time.
+- Clear notebook outputs before uploading. Do not upload the dataset or passwords.
