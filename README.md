@@ -25,6 +25,7 @@ Run these notebooks from top to bottom:
 
 1. `notebooks/01_explore_data.ipynb` — training-data charts, missing values, and class balance.
 2. `notebooks/02_prepare_data.ipynb` — time split, missing values, scaling, and category encoding.
+3. `notebooks/03_build_models.ipynb` — train the three models and compare validation results. Run notebook 02 first.
 
 The preparation notebook can also run on its own. It saves `prepared_data.npz`, `preprocessor.joblib`, and `preparation_summary.json` inside `data/`. These files stay local. The baseline uses 30 selected features; we can compare additional features later.
 
@@ -38,12 +39,14 @@ X_validation, y_validation = arrays["X_validation"], arrays["y_validation"]
 # Save X_test / y_test for the final evaluation.
 ```
 
+Model training saves fitted models, validation scores, thresholds, and charts in `data/models/`. These files stay local. The notebook compares default thresholds and thresholds chosen for validation F1; the test set stays untouched. Training may take several minutes.
+
 ## Project plan
 
 - Explore the data and check for missing values. **Done**
 - Prepare the data and split it into training, validation, and test sets. **Done**
-- Train Logistic Regression, Random Forest, and Isolation Forest.
-- Compare how well the models catch fraud and how many false alarms they make.
+- Train Logistic Regression, Random Forest, and Isolation Forest. **First models done**
+- Compare how well the models catch fraud and how many false alarms they make. **Initial validation comparison done**
 - Use validation data to improve the models, then check the final results on test data.
 - Summarize our results in the final report and presentation.
 
