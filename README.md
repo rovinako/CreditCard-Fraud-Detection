@@ -10,7 +10,7 @@ Our project compares machine learning methods for detecting credit card fraud us
 
 ## Getting started
 
-1. Clone this repository using GitHub Desktop. The exploration and preparation work is currently on the `data/explore-and-prepare` branch; select that branch until it is merged into `main`.
+1. Clone this repository using GitHub Desktop. Select the `main` branch for the latest shared project work.
 2. Download `train_transaction.csv` from [Kaggle](https://www.kaggle.com/competitions/ieee-fraud-detection/data) and put it in `data/`. Each teammate downloads their own copy and follows Kaggle's competition rules.
 3. Open a terminal in the project folder and run:
 
@@ -52,7 +52,7 @@ Model training saves fitted models, validation scores, thresholds, and charts in
 
 ## Working together
 
-- Pull the latest changes before you start. Until the preparation branch is merged, create model branches from `data/explore-and-prepare` so they include the notebooks.
+- Pull the latest changes from `main` before you start, then create a branch for your work.
 - Use a separate branch for your work, then open a pull request so a teammate can check it before merging.
 - Give notebooks simple names, like `01_explore_data.ipynb` and `03_models.ipynb`.
 - Avoid editing the same notebook at the same time.
