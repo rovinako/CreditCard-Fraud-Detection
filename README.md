@@ -26,6 +26,7 @@ Run these notebooks from top to bottom:
 1. `notebooks/01_explore_data.ipynb` — training-data charts, missing values, and class balance.
 2. `notebooks/02_prepare_data.ipynb` — time split, missing values, scaling, and category encoding.
 3. `notebooks/03_build_models.ipynb` — train the three models and compare validation results. Run notebook 02 first.
+4. `notebooks/04_validate_models.ipynb` - small number of model or feature changes using validation data only. Freeze the final choices, then evaluate once on the test split.
 
 The preparation notebook can also run on its own. It saves `prepared_data.npz`, `preprocessor.joblib`, and `preparation_summary.json` inside `data/`. These files stay local. The baseline uses 30 selected features; we can compare additional features later.
 
